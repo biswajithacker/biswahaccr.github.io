@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE KING OF BISWA HACRR</title>
+    <style>
+        /* CSS RESET & VARIABLES */
+        :root {
+            --bg-dark: #030308;
+            --panel-dark: #080914;
+            --neon-green: #00ffaa;
+            --neon-pink: #ff0055;
+            --neon-blue: #0077ff;
+            --glow-shadow: 0 0 15px rgba(0, 255, 170, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', Courier, monospace; /* Pure Hacker Font */
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- SCREEN 1: ULTRA PREMIUM VERIFICATION --- */
+        #verification-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-dark);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .cyber-loader-card {
+            width: 85%;
+            max-width: 360px;
+            background: var(--panel-dark);
+            border: 2px solid var(--neon-green);
+            box-shadow: var(--glow-shadow);
+            border-radius: 4px;
+            padding: 30px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .cyber-loader-card::before {
+            content: "SYSTEM CHECK";
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: var(--bg-dark);
+            padding: 0 8px;
+            color: var(--neon-green);
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .hacker-title {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--neon-pink);
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(255, 0, 85, 0.6);
+            margin-bottom: 25px;
+            animation: pulseText 1.5s infinite alternate;
+        }
+
+        @keyframes pulseText {
+            from { text-shadow: 0 0 8px rgba(255, 0, 85, 0.6); }
+            to { text-shadow: 0 0 18px rgba(255, 0, 85, 0.9); }
+        }
+
+        .loading-bar-container {
+            width: 100%;
+            height: 12px;
+            background: #111424;
+            border: 1px solid rgba(0, 255, 170, 0.3);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        .loading-bar-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-green), #00ff55);
+            box-shadow: 0 0 10px var(--neon-green);
+            transition: width 0.1s linear;
+        }
+
+        .terminal-log {
+            font-size: 11px;
+            color: var(--neon-green);
+            margin-top: 15px;
+            min-height: 18px;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- SCREEN 2: MAIN DASHBOARD CORE --- */
+        #core-panel {
+            display: none; /* Load hone ke baad visible hoga */
+            flex-direction: column;
+            height: 100vh;
+            width: 100%;
+        }
+
+        /* Custom Modern Top Bar */
+        .top-navbar {
+            height: 65px;
+            background: var(--panel-dark);
+            border-bottom: 2px solid var(--neon-green);
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            box-shadow: 0 5px 25px rgba(0, 255, 170, 0.15);
+        }
+
+        .navbar-brand {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--neon-green);
+            letter-spacing: 1px;
+            text-shadow: var(--glow-shadow);
+        }
+
+        /* Dashboard View Container */
+        .panel-viewport {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 20px;
+            overflow-y: auto;
+        }
+
+        .access-badge {
+            font-size: 11px;
+            color: #8888aa;
+            border: 1px dashed rgba(0, 255, 170, 0.3);
+            padding: 6px 14px;
+            border-radius: 2px;
+            background: rgba(0, 255, 170, 0.02);
+            margin-bottom: 40px;
+            letter-spacing: 1.5px;
+        }
+
+        /* Premium Cyber Action Buttons */
+        .hacker-btn {
+            width: 100%;
+            max-width: 320px;
+            height: 58px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            font-weight: bold;
+            color: #ffffff;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-bottom: 22px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            text-transform: uppercase;
+            position: relative;
+            transition: all 0.2s ease;
+        }
+
+        .btn-style-download {
+            background: linear-gradient(135deg, var(--neon-pink), #a30036);
+            border-left: 4px solid #ffffff;
+            box-shadow: 0 4px 15px rgba(255, 0, 85, 0.3);
+        }
+
+        .btn-style-download:active {
+            transform: scale(0.97);
+            box-shadow: 0 2px 5px rgba(255, 0, 85, 0.5);
+        }
+
+        .btn-style-generator {
+            background: linear-gradient(135deg, var(--neon-blue), #004cc2);
+            border-left: 4px solid var(--neon-green);
+            box-shadow: 0 4px 15px rgba(0, 119, 255, 0.3);
+        }
+
+        .btn-style-generator:active {
+            transform: scale(0.97);
+            box-shadow: 0 2px 5px rgba(0, 119, 255, 0.5);
+        }
+
+        /* --- STYLISH KEY GENERATOR WEBVIEW CONTAINER --- */
+        #web-frame-host {
+            display: none;
+            position: absolute;
+            top: 65px;
+            left: 0;
+            width: 100%;
+            height: calc(100vh - 110px);
+            background-color: var(--bg-dark);
+            z-index: 800;
+        }
+
+        .frame-loading-state {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-dark);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 900;
+            color: var(--neon-blue);
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: #ffffff;
+        }
+
+        /* Rigid Base Footer */
+        .bottom-footer {
+            height: 45px;
+            background: var(--panel-dark);
+            border-top: 1px solid rgba(255, 255, 255, 0.02);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .footer-credits {
+            font-size: 10px;
+            color: #444466;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="verification-layer">
+        <div class="cyber-loader-card">
+            <div class="hacker-title">KING CHATTS</div>
+            <div class="loading-bar-container">
+                <div id="progress-bar" class="loading-bar-fill"></div>
+            </div>
+            <div id="log-text" class="terminal-log">Connecting Secure Socket Layer...</div>
+        </div>
+    </div>
+
+    <div id="core-panel">
+        
+        <div class="top-navbar">
+            <span class="navbar-brand">THE KING OF BISWA HACRR</span>
+        </div>
+
+        <div class="panel-viewport" id="viewport-body">
+            <div class="access-badge">[ STATUS: LEVEL_01_GRANTED ]</div>
+
+            <a href="https://www.mediafire.com/file/irud4k2xh3n5jzk/TheKingCheats_V251.apks/file" class="hacker-btn btn-style-download" target="_blank">
+                The King Chatts Download link
+            </a>
+
+            <button class="hacker-btn btn-style-generator" onclick="loadSecureGenerator()">
+                King Chatts Key Ganerator
+            </button>
+        </div>
+
+        <div id="web-frame-host">
+            <div id="frame-spinner" class="frame-loading-state">
+                <span style="margin-bottom: 10px;">⚡ LOADING SECURE KEY RESOURCE ⚡</span>
+                <span style="color: #444; font-size: 11px;">Connecting to thekingcheats.xyz...</span>
+            </div>
+            <iframe id="injector-frame" src="" onload="dismissFrameLoader()"></iframe>
+        </div>
+
+        <div class="bottom-footer">
+            <span class="footer-credits">© 2026 THE KING OF BISWA HACRR. All Rights Reserved.</span>
+        </div>
+
+    </div>
+
+    <script>
+        // FAST VERIFICATION LOGIC ENGINE
+        const progressBar = document.getElementById('progress-bar');
+        const logText = document.getElementById('log-text');
+        const verificationLayer = document.getElementById('verification-layer');
+        const corePanel = document.getElementById('core-panel');
+
+        let currentProgress = 0;
+        
+        const logMessages = {
+            15: "Bypassing anti-bot verification protocols...",
+            45: "Injecting authorization sequence keys...",
+            75: "Establishing handshake bypass tokens...",
+            95: "Decryption finalized! Session starting..."
+        };
+
+        function simulateVerification() {
+            const interval = setInterval(() => {
+                currentProgress += Math.floor(Math.random() * 6) + 2; // Fast random steps
+                
+                if (currentProgress > 100) currentProgress = 100;
+                
+                progressBar.style.width = currentProgress + '%';
+
+                // Check messages update based on progress values
+                Object.keys(logMessages).forEach(key => {
+                    if (currentProgress >= key) {
+                        logText.innerText = logMessages[key];
+                    }
+                });
+
+                if (currentProgress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        // Smoothly unlock dashboard panel view
+                        verificationLayer.style.display = 'none';
+                        corePanel.style.display = 'flex';
+                    }, 400);
+                }
+            }, 70); // Smooth update performance timing speed
+        }
+
+        // Auto trigger verification setup on window trigger load
+        window.addEventListener('DOMContentLoaded', () => {
+            simulateVerification();
+        });
+
+        // IN-APP SYSTEM WEB CONTROL EXECUTION
+        function loadSecureGenerator() {
+            const hostContainer = document.getElementById('web-frame-host');
+            const targetIframe = document.getElementById('injector-frame');
+            const frameSpinner = document.getElementById('frame-spinner');
+
+            hostContainer.style.display = 'block';
+            frameSpinner.style.display = 'flex';
+            
+            // Strictly setting source connection link internally
+            targetIframe.src = "https://thekingcheats.xyz";
+        }
+
+        function dismissFrameLoader() {
+            const frameSpinner = document.getElementById('frame-spinner');
+            if (frameSpinner) {
+                frameSpinner.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
